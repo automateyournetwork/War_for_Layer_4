@@ -1,0 +1,293 @@
+{
+  "challenges": [
+    {
+      "id": "http",
+      "service": "HTTP",
+      "description": "Web Traffic",
+      "port": 80,
+      "protocol": "TCP",
+      "source": "RFC 2616, IANA Service Name Registry",
+      "hint": "The foundation of the web. Unencrypted web traffic uses this port.",
+      "wrongProtocolFeedback": "HTTP uses TCP to ensure web pages load completely and in order. UDP cannot guarantee all data arrives.",
+      "wrongPortFeedback": {
+        "443": "Port 443 is HTTPS (secure/encrypted). HTTP uses port 80 for standard unencrypted web traffic.",
+        "8080": "Port 8080 is an alternate HTTP port often used for development. Standard HTTP uses port 80.",
+        "22": "Port 22 is SSH (Secure Shell). HTTP uses port 80.",
+        "default": "HTTP uses port 80 for standard web traffic."
+      },
+      "conceptAnchor": "TCP guarantees your web page arrives complete, even if packets take different routes across the internet."
+    },
+    {
+      "id": "https",
+      "service": "HTTPS",
+      "description": "Secure Web Traffic",
+      "port": 443,
+      "protocol": "TCP",
+      "source": "RFC 2818, IANA Service Name Registry",
+      "hint": "The 'S' stands for Secure. Used for encrypted web browsing with TLS/SSL.",
+      "wrongProtocolFeedback": "HTTPS requires TCP for reliable, ordered delivery of encrypted data. Encryption depends on complete packets.",
+      "wrongPortFeedback": {
+        "80": "Port 80 is HTTP (unencrypted). HTTPS uses port 443 for secure connections.",
+        "22": "Port 22 is SSH (Secure Shell). HTTPS uses port 443 for secure web traffic.",
+        "8443": "Port 8443 is an alternate HTTPS port. Standard HTTPS uses port 443.",
+        "default": "HTTPS uses port 443 for secure web traffic."
+      },
+      "conceptAnchor": "TCP ensures all encrypted packets arrive in order - critical for secure browsing where missing data breaks encryption."
+    },
+    {
+      "id": "dns",
+      "service": "DNS",
+      "description": "Domain Name Resolution",
+      "port": 53,
+      "protocol": "UDP",
+      "source": "RFC 1035, IANA Service Name Registry",
+      "hint": "Translates domain names (like google.com) to IP addresses. Speed matters here.",
+      "wrongProtocolFeedback": "DNS uses UDP for fast lookups. Each query is small and independent. TCP is only used for zone transfers or responses over 512 bytes.",
+      "wrongPortFeedback": {
+        "80": "Port 80 is HTTP (web traffic). DNS uses port 53.",
+        "443": "Port 443 is HTTPS (secure web). DNS uses port 53.",
+        "67": "Port 67 is DHCP server. DNS uses port 53.",
+        "default": "DNS uses port 53 for name resolution queries."
+      },
+      "conceptAnchor": "UDP is faster because DNS queries are small and every web request needs DNS first - speed matters!"
+    },
+    {
+      "id": "ssh",
+      "service": "SSH",
+      "description": "Secure Shell",
+      "port": 22,
+      "protocol": "TCP",
+      "source": "RFC 4253, IANA Service Name Registry",
+      "hint": "Secure remote access to servers. All communication is encrypted.",
+      "wrongProtocolFeedback": "SSH uses TCP because it creates an interactive session. Commands must arrive reliably and in order.",
+      "wrongPortFeedback": {
+        "23": "Port 23 is Telnet (insecure remote access). SSH uses port 22 for secure connections.",
+        "21": "Port 21 is FTP control. SSH uses port 22.",
+        "443": "Port 443 is HTTPS. SSH uses port 22 for secure shell access.",
+        "default": "SSH uses port 22 for secure remote shell access."
+      },
+      "conceptAnchor": "TCP ensures your commands execute in order - imagine typing 'rm file.txt' and having the letters arrive scrambled!"
+    },
+    {
+      "id": "ftp",
+      "service": "FTP",
+      "description": "File Transfer Protocol",
+      "port": 21,
+      "protocol": "TCP",
+      "source": "RFC 959, IANA Service Name Registry",
+      "hint": "Used for transferring files between computers. The control connection uses this port.",
+      "wrongProtocolFeedback": "FTP uses TCP because file transfers must be complete and uncorrupted. Missing bytes would corrupt files.",
+      "wrongPortFeedback": {
+        "22": "Port 22 is SSH/SFTP. FTP control uses port 21.",
+        "20": "Port 20 is FTP data transfer. FTP control channel uses port 21.",
+        "23": "Port 23 is Telnet. FTP uses port 21.",
+        "default": "FTP control connection uses port 21."
+      },
+      "conceptAnchor": "TCP guarantees every byte of your file arrives correctly - UDP would leave you with corrupted downloads."
+    },
+    {
+      "id": "smtp",
+      "service": "SMTP",
+      "description": "Email Sending",
+      "port": 25,
+      "protocol": "TCP",
+      "source": "RFC 5321, IANA Service Name Registry",
+      "hint": "Used for sending emails between mail servers. The original email protocol.",
+      "wrongProtocolFeedback": "SMTP uses TCP because emails must arrive complete. Missing parts of an email would make it unreadable.",
+      "wrongPortFeedback": {
+        "110": "Port 110 is POP3 (receiving email). SMTP uses port 25 for sending.",
+        "143": "Port 143 is IMAP (receiving email). SMTP uses port 25 for sending.",
+        "587": "Port 587 is SMTP submission (modern). Traditional SMTP uses port 25.",
+        "default": "SMTP uses port 25 for sending emails between servers."
+      },
+      "conceptAnchor": "TCP ensures your entire email arrives - imagine receiving only half a message!"
+    },
+    {
+      "id": "pop3",
+      "service": "POP3",
+      "description": "Email Retrieval",
+      "port": 110,
+      "protocol": "TCP",
+      "source": "RFC 1939, IANA Service Name Registry",
+      "hint": "Downloads emails from server to your device. Older protocol for reading email.",
+      "wrongProtocolFeedback": "POP3 uses TCP because emails must download completely. Partial emails would be unreadable.",
+      "wrongPortFeedback": {
+        "25": "Port 25 is SMTP (sending email). POP3 uses port 110 for retrieval.",
+        "143": "Port 143 is IMAP (different email protocol). POP3 uses port 110.",
+        "995": "Port 995 is POP3S (secure). Standard POP3 uses port 110.",
+        "default": "POP3 uses port 110 for retrieving emails."
+      },
+      "conceptAnchor": "TCP guarantees you download complete emails - no missing attachments or cut-off text."
+    },
+    {
+      "id": "imap",
+      "service": "IMAP",
+      "description": "Email Access",
+      "port": 143,
+      "protocol": "TCP",
+      "source": "RFC 3501, IANA Service Name Registry",
+      "hint": "Manages email on the server. Keeps mail on server so you can access from multiple devices.",
+      "wrongProtocolFeedback": "IMAP uses TCP for reliable mailbox synchronization. Changes must be tracked accurately across devices.",
+      "wrongPortFeedback": {
+        "110": "Port 110 is POP3 (downloads email). IMAP uses port 143 for server-side access.",
+        "25": "Port 25 is SMTP (sending). IMAP uses port 143 for reading/managing.",
+        "993": "Port 993 is IMAPS (secure). Standard IMAP uses port 143.",
+        "default": "IMAP uses port 143 for managing email on the server."
+      },
+      "conceptAnchor": "TCP ensures your read/unread status syncs correctly across all your devices."
+    },
+    {
+      "id": "telnet",
+      "service": "Telnet",
+      "description": "Remote Terminal (Insecure)",
+      "port": 23,
+      "protocol": "TCP",
+      "source": "RFC 854, IANA Service Name Registry",
+      "hint": "Old protocol for remote access. Sends everything unencrypted - use SSH instead!",
+      "wrongProtocolFeedback": "Telnet uses TCP because it's an interactive session. Commands need reliable, ordered delivery.",
+      "wrongPortFeedback": {
+        "22": "Port 22 is SSH (secure alternative). Telnet uses port 23.",
+        "21": "Port 21 is FTP. Telnet uses port 23.",
+        "25": "Port 25 is SMTP. Telnet uses port 23.",
+        "default": "Telnet uses port 23 for remote terminal access."
+      },
+      "conceptAnchor": "TCP ensures commands execute in order - but use SSH instead, Telnet is insecure!"
+    },
+    {
+      "id": "snmp",
+      "service": "SNMP",
+      "description": "Network Management",
+      "port": 161,
+      "protocol": "UDP",
+      "source": "RFC 1157, IANA Service Name Registry",
+      "hint": "Used to monitor and manage network devices like routers and switches.",
+      "wrongProtocolFeedback": "SNMP uses UDP for quick polling of many devices. Speed matters more than guaranteed delivery for status checks.",
+      "wrongPortFeedback": {
+        "162": "Port 162 is SNMP Trap (notifications). SNMP queries use port 161.",
+        "22": "Port 22 is SSH. SNMP uses port 161.",
+        "23": "Port 23 is Telnet. SNMP uses port 161.",
+        "default": "SNMP uses port 161 for network management queries."
+      },
+      "conceptAnchor": "UDP lets you quickly poll hundreds of devices - if one response is lost, just poll again!"
+    },
+    {
+      "id": "tftp",
+      "service": "TFTP",
+      "description": "Trivial File Transfer",
+      "port": 69,
+      "protocol": "UDP",
+      "source": "RFC 1350, IANA Service Name Registry",
+      "hint": "Simple file transfer for network booting and firmware updates. No authentication.",
+      "wrongProtocolFeedback": "TFTP uses UDP with its own reliability layer. It's designed for simple transfers on trusted networks.",
+      "wrongPortFeedback": {
+        "21": "Port 21 is FTP (full-featured). TFTP uses port 69 for simple transfers.",
+        "22": "Port 22 is SSH/SFTP. TFTP uses port 69.",
+        "20": "Port 20 is FTP data. TFTP uses port 69.",
+        "default": "TFTP uses port 69 for trivial file transfers."
+      },
+      "conceptAnchor": "TFTP implements its own reliability on UDP - simpler than TCP for embedded devices with limited memory."
+    },
+    {
+      "id": "mysql",
+      "service": "MySQL",
+      "description": "MySQL Database",
+      "port": 3306,
+      "protocol": "TCP",
+      "source": "IANA Service Name Registry",
+      "hint": "Popular open-source relational database. Used by many web applications.",
+      "wrongProtocolFeedback": "MySQL uses TCP because database queries must complete reliably. Lost data would corrupt your database.",
+      "wrongPortFeedback": {
+        "5432": "Port 5432 is PostgreSQL. MySQL uses port 3306.",
+        "1433": "Port 1433 is Microsoft SQL Server. MySQL uses port 3306.",
+        "27017": "Port 27017 is MongoDB. MySQL uses port 3306.",
+        "default": "MySQL uses port 3306 for database connections."
+      },
+      "conceptAnchor": "TCP ensures your database transactions complete fully - imagine a half-written bank transfer!"
+    },
+    {
+      "id": "postgresql",
+      "service": "PostgreSQL",
+      "description": "PostgreSQL Database",
+      "port": 5432,
+      "protocol": "TCP",
+      "source": "IANA Service Name Registry",
+      "hint": "Advanced open-source relational database. Known for reliability and features.",
+      "wrongProtocolFeedback": "PostgreSQL uses TCP for guaranteed transaction delivery. Database integrity depends on complete queries.",
+      "wrongPortFeedback": {
+        "3306": "Port 3306 is MySQL. PostgreSQL uses port 5432.",
+        "1433": "Port 1433 is SQL Server. PostgreSQL uses port 5432.",
+        "5433": "Port 5433 is sometimes used as alternate. Standard PostgreSQL uses port 5432.",
+        "default": "PostgreSQL uses port 5432 for database connections."
+      },
+      "conceptAnchor": "TCP guarantees ACID transactions complete properly - essential for data integrity."
+    },
+    {
+      "id": "redis",
+      "service": "Redis",
+      "description": "In-Memory Data Store",
+      "port": 6379,
+      "protocol": "TCP",
+      "source": "IANA Service Name Registry",
+      "hint": "Fast key-value store used for caching and real-time data.",
+      "wrongProtocolFeedback": "Redis uses TCP for reliable data operations. Cache integrity requires complete commands.",
+      "wrongPortFeedback": {
+        "11211": "Port 11211 is Memcached. Redis uses port 6379.",
+        "27017": "Port 27017 is MongoDB. Redis uses port 6379.",
+        "3306": "Port 3306 is MySQL. Redis uses port 6379.",
+        "default": "Redis uses port 6379 for in-memory data operations."
+      },
+      "conceptAnchor": "TCP ensures your cache operations complete - partial data in cache causes bugs!"
+    },
+    {
+      "id": "ldap",
+      "service": "LDAP",
+      "description": "Directory Services",
+      "port": 389,
+      "protocol": "TCP",
+      "source": "RFC 4511, IANA Service Name Registry",
+      "hint": "Used for centralized user authentication and directory lookups (like Active Directory).",
+      "wrongProtocolFeedback": "LDAP uses TCP because directory queries must be complete. Partial user info would break authentication.",
+      "wrongPortFeedback": {
+        "636": "Port 636 is LDAPS (secure). Standard LDAP uses port 389.",
+        "88": "Port 88 is Kerberos. LDAP uses port 389.",
+        "445": "Port 445 is SMB. LDAP uses port 389.",
+        "default": "LDAP uses port 389 for directory services."
+      },
+      "conceptAnchor": "TCP ensures complete user records - you don't want authentication to fail due to missing data!"
+    },
+    {
+      "id": "ntp",
+      "service": "NTP",
+      "description": "Network Time Protocol",
+      "port": 123,
+      "protocol": "UDP",
+      "source": "RFC 5905, IANA Service Name Registry",
+      "hint": "Synchronizes clocks across computers on a network. Critical for security.",
+      "wrongProtocolFeedback": "NTP uses UDP for minimal latency. Time sync needs to be fast, and lost packets are simply re-requested.",
+      "wrongPortFeedback": {
+        "53": "Port 53 is DNS. NTP uses port 123.",
+        "161": "Port 161 is SNMP. NTP uses port 123.",
+        "162": "Port 162 is SNMP Trap. NTP uses port 123.",
+        "default": "NTP uses port 123 for time synchronization."
+      },
+      "conceptAnchor": "UDP minimizes delay - TCP's handshake would add latency that defeats the purpose of precise timing!"
+    },
+    {
+      "id": "dhcp",
+      "service": "DHCP",
+      "description": "Dynamic IP Assignment",
+      "port": 67,
+      "protocol": "UDP",
+      "source": "RFC 2131, IANA Service Name Registry",
+      "hint": "Automatically assigns IP addresses to devices joining a network.",
+      "wrongProtocolFeedback": "DHCP uses UDP because devices need IPs before they can establish TCP connections!",
+      "wrongPortFeedback": {
+        "68": "Port 68 is DHCP client. DHCP server uses port 67.",
+        "53": "Port 53 is DNS. DHCP uses port 67.",
+        "69": "Port 69 is TFTP. DHCP uses port 67.",
+        "default": "DHCP server uses port 67 for IP address assignment."
+      },
+      "conceptAnchor": "UDP works before you have an IP address - TCP needs an IP first, so it can't be used for getting one!"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>War for Layer 4 - Port Breaker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="hud">
+            <div id="challenge-prompt">
+                <div class="service-name"></div>
+                <div class="description"></div>
+                <div class="instruction">Press T for TCP or U for UDP</div>
+            </div>
+            <div id="protocol-indicator">
+                <button id="tcp-btn" class="protocol-btn">TCP</button>
+                <button id="udp-btn" class="protocol-btn">UDP</button>
+            </div>
+            <div id="timer-display">30</div>
+            <div id="feedback-panel">
+                <div class="feedback-title"></div>
+                <div class="feedback-message"></div>
+                <div class="concept-anchor"></div>
+            </div>
+            <div id="hint-panel">
+                <div class="hint-label">HINT</div>
+                <div class="hint-text"></div>
+            </div>
+            <div id="crosshair"></div>
+        </div>
+        <div id="level-select-screen" class="screen hidden">
+            <h1>War for Layer 4</h1>
+            <h2>Select a Level</h2>
+            <div id="level-list"></div>
+        </div>
+        <div id="summary-screen" class="screen hidden">
+            <h2>Level Complete!</h2>
+            <div id="summary-stats"></div>
+            <button id="return-to-menu">Return to Menu</button>
+        </div>
+        <div id="pause-menu" class="screen hidden">
+            <h2>Paused</h2>
+            <button id="resume-btn">Resume</button>
+            <button id="quit-btn">Quit to Menu</button>
+        </div>
+        <div id="loading-screen" class="screen">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+        <div id="controls-overlay" class="hidden">
+            <h3>Controls</h3>
+            <ul>
+                <li><kbd>T</kbd> - Select TCP</li>
+                <li><kbd>U</kbd> - Select UDP</li>
+                <li><kbd>Arrow Keys</kbd> - Aim turret</li>
+                <li><kbd>Space</kbd> - Fire</li>
+                <li><kbd>H</kbd> - Show hint</li>
+                <li><kbd>Esc</kbd> - Pause</li>
+                <li><kbd>?</kbd> - Toggle controls</li>
+            </ul>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

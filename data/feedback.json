@@ -1,0 +1,58 @@
+{
+  "templates": {
+    "correctProtocolAndPort": {
+      "title": "Perfect Shot!",
+      "message": "You correctly identified {service} as {protocol} on port {port}.",
+      "type": "success"
+    },
+    "correctProtocolWrongPort": {
+      "title": "Right Protocol, Wrong Port",
+      "message": "You correctly chose {protocol}, but {service} uses port {correctPort}, not {selectedPort}.",
+      "type": "partial"
+    },
+    "wrongProtocolCorrectPort": {
+      "title": "Wrong Protocol",
+      "message": "You found the right port ({port}), but {service} uses {correctProtocol}, not {selectedProtocol}.",
+      "type": "partial"
+    },
+    "wrongProtocolWrongPort": {
+      "title": "Incorrect",
+      "message": "{service} uses {correctProtocol} on port {correctPort}.",
+      "type": "error"
+    },
+    "timeout": {
+      "title": "Time's Up!",
+      "message": "The correct answer was {protocol} on port {port}. {conceptAnchor}",
+      "type": "timeout"
+    },
+    "decoyHit": {
+      "title": "Decoy Port!",
+      "message": "Port {port} is not used by {service}. {hint}",
+      "type": "error"
+    },
+    "levelComplete": {
+      "title": "Level Complete!",
+      "message": "You cleared all obstacles in {time} seconds with {accuracy}% accuracy.",
+      "type": "success"
+    },
+    "levelFailed": {
+      "title": "Level Failed",
+      "message": "You ran out of time. Keep practicing to improve your port knowledge!",
+      "type": "error"
+    }
+  },
+  "encouragement": {
+    "streak3": "You're on fire! 3 correct in a row!",
+    "streak5": "Unstoppable! 5 correct answers!",
+    "perfectLevel": "Flawless! No mistakes this level!",
+    "firstTry": "Great start! Keep it up!",
+    "improvement": "You're getting better! Try again!"
+  },
+  "conceptReminders": {
+    "tcp": "TCP provides reliable, ordered delivery with connection establishment (3-way handshake).",
+    "udp": "UDP is connectionless and fast, used when speed matters more than guaranteed delivery.",
+    "wellKnownPorts": "Well-known ports (0-1023) are reserved for common services and require root privileges.",
+    "registeredPorts": "Registered ports (1024-49151) are assigned by IANA for specific applications.",
+    "dynamicPorts": "Dynamic/ephemeral ports (49152-65535) are used for temporary client connections."
+  }
+}

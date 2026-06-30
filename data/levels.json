@@ -1,0 +1,143 @@
+{
+  "levels": [
+    {
+      "id": "level-1",
+      "title": "Network Basics",
+      "description": "Learn the fundamentals: HTTP, HTTPS, and DNS",
+      "theme": "data-center",
+      "obstacles": ["http", "https", "dns"],
+      "decoyCount": 3,
+      "timeLimit": 90,
+      "railCheckpoints": [
+        { "x": 0, "y": 0, "z": 0 },
+        { "x": 10, "y": 0, "z": -20 },
+        { "x": 25, "y": 2, "z": -40 },
+        { "x": 40, "y": 0, "z": -60 },
+        { "x": 50, "y": 0, "z": -80 }
+      ],
+      "obstaclePositions": [
+        { "checkpoint": 1, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 2, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 3, "offset": { "x": 0, "y": 3, "z": 0 } }
+      ],
+      "unlockRequirement": null
+    },
+    {
+      "id": "level-2",
+      "title": "Remote Access",
+      "description": "Master SSH, Telnet, and FTP protocols",
+      "theme": "server-room",
+      "obstacles": ["ssh", "telnet", "ftp"],
+      "decoyCount": 4,
+      "timeLimit": 90,
+      "railCheckpoints": [
+        { "x": 0, "y": 0, "z": 0 },
+        { "x": -15, "y": 1, "z": -25 },
+        { "x": -5, "y": 3, "z": -50 },
+        { "x": 15, "y": 1, "z": -75 },
+        { "x": 0, "y": 0, "z": -100 }
+      ],
+      "obstaclePositions": [
+        { "checkpoint": 1, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 2, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 3, "offset": { "x": 0, "y": 3, "z": 0 } }
+      ],
+      "unlockRequirement": null
+    },
+    {
+      "id": "level-3",
+      "title": "Email Protocols",
+      "description": "Navigate SMTP, POP3, and IMAP",
+      "theme": "mail-server",
+      "obstacles": ["smtp", "pop3", "imap"],
+      "decoyCount": 4,
+      "timeLimit": 90,
+      "railCheckpoints": [
+        { "x": 0, "y": 0, "z": 0 },
+        { "x": 20, "y": 2, "z": -30 },
+        { "x": 0, "y": 4, "z": -60 },
+        { "x": -20, "y": 2, "z": -90 },
+        { "x": 0, "y": 0, "z": -120 }
+      ],
+      "obstaclePositions": [
+        { "checkpoint": 1, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 2, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 3, "offset": { "x": 0, "y": 3, "z": 0 } }
+      ],
+      "unlockRequirement": null
+    },
+    {
+      "id": "level-4",
+      "title": "Database Connections",
+      "description": "Connect to MySQL, PostgreSQL, and Redis",
+      "theme": "database-cluster",
+      "obstacles": ["mysql", "postgresql", "redis"],
+      "decoyCount": 4,
+      "timeLimit": 90,
+      "railCheckpoints": [
+        { "x": 0, "y": 0, "z": 0 },
+        { "x": 15, "y": 0, "z": -20 },
+        { "x": 30, "y": 3, "z": -40 },
+        { "x": 15, "y": 0, "z": -60 },
+        { "x": 0, "y": 0, "z": -80 }
+      ],
+      "obstaclePositions": [
+        { "checkpoint": 1, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 2, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 3, "offset": { "x": 0, "y": 3, "z": 0 } }
+      ],
+      "unlockRequirement": null
+    },
+    {
+      "id": "level-5",
+      "title": "Network Services",
+      "description": "Tackle DHCP, NTP, SNMP, and LDAP",
+      "theme": "network-ops",
+      "obstacles": ["dhcp", "ntp", "snmp", "ldap"],
+      "decoyCount": 5,
+      "timeLimit": 120,
+      "railCheckpoints": [
+        { "x": 0, "y": 0, "z": 0 },
+        { "x": -10, "y": 2, "z": -25 },
+        { "x": 10, "y": 4, "z": -50 },
+        { "x": -10, "y": 2, "z": -75 },
+        { "x": 10, "y": 0, "z": -100 },
+        { "x": 0, "y": 0, "z": -125 }
+      ],
+      "obstaclePositions": [
+        { "checkpoint": 1, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 2, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 3, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 4, "offset": { "x": 0, "y": 3, "z": 0 } }
+      ],
+      "unlockRequirement": null
+    },
+    {
+      "id": "level-6",
+      "title": "Final Challenge",
+      "description": "Test your knowledge of all protocols",
+      "theme": "cyber-fortress",
+      "obstacles": ["http", "https", "dns", "ssh", "ftp", "smtp"],
+      "decoyCount": 5,
+      "timeLimit": 150,
+      "railCheckpoints": [
+        { "x": 0, "y": 0, "z": 0 },
+        { "x": 20, "y": 1, "z": -20 },
+        { "x": 0, "y": 3, "z": -40 },
+        { "x": -20, "y": 5, "z": -60 },
+        { "x": 0, "y": 3, "z": -80 },
+        { "x": 20, "y": 1, "z": -100 },
+        { "x": 0, "y": 0, "z": -120 }
+      ],
+      "obstaclePositions": [
+        { "checkpoint": 1, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 2, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 3, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 4, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 5, "offset": { "x": 0, "y": 3, "z": 0 } },
+        { "checkpoint": 6, "offset": { "x": 0, "y": 3, "z": 0 } }
+      ],
+      "unlockRequirement": null
+    }
+  ]
+}
